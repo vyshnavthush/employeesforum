@@ -518,7 +518,7 @@
         tr.className = "hover:bg-slate-50 transition-colors";
 
         const actionHtml = order.pdfUrl
-          ? `<a href="${order.pdfUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-kfb-amber hover:bg-kfb-amberHover text-white text-xs font-semibold transition-colors">Download PDF</a>`
+          ? `<a href="${order.pdfUrl}" target="_blank" rel="noopener noreferrer" download class="inline-flex items-center px-3 py-1.5 rounded-lg bg-kfb-amber hover:bg-kfb-amberHover text-white text-xs font-semibold transition-colors">Download PDF</a>`
           : `<span class="text-xs text-slate-400">No PDF</span>`;
 
         tr.innerHTML = `
@@ -585,4 +585,29 @@
     // Mobile menu toggle
     const mobileMenuBtn = document.getElementById("mobile-menu-btn");
     const mobileMenu = document.getElementById("mobile-menu");
-    const iconOpen = document.getElementById("menu-icon
+    const iconOpen = document.getElementById("menu-icon-open");
+    const iconClose = document.getElementById("menu-icon-close");
+    const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
+
+    mobileMenuBtn.addEventListener("click", () => {
+      const isExpanded = mobileMenuBtn.getAttribute("aria-expanded") === "true";
+      mobileMenuBtn.setAttribute("aria-expanded", String(!isExpanded));
+      mobileMenu.classList.toggle("hidden");
+      iconOpen.classList.toggle("hidden");
+      iconClose.classList.toggle("hidden");
+    });
+
+    mobileNavLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.add("hidden");
+        mobileMenuBtn.setAttribute("aria-expanded", "false");
+        iconOpen.classList.remove("hidden");
+        iconClose.classList.add("hidden");
+      });
+    });
+
+    // Initial render of the orders table on page load
+    renderOrders();
+  </script>
+</body>
+</html>
