@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assistive Technology Guide for Visually Impaired Government Employees in Kerala</title>
+  <meta name="description" content="A comprehensive WCAG-compliant guide to screen readers, Malayalam OCR, mobile apps, hardware, and state support schemes for visually impaired Kerala government employees.">
+  <style>
+    /* ==========================================================================
+       WCAG 2.1 AA Accessible Stylesheet
+       Color contrast ratios exceed 4.5:1 for normal text and 3:1 for large text.
+       ========================================================================== */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --accent-primary: #004a99;      /* High-contrast govt/accessible blue */
+      --accent-primary-hover: #003366;
+      --accent-border: #cbd5e1;
+      --focus-ring: #d97706;          /* Amber focus ring visible on light & dark */
+      --table-stripe: #f8fafc;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --radius: 8px;
+      --max-width: 960px;
+    }
+
+    /* Respect user's system dark mode preference */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-page: #0f172a;
+        --bg-surface: #1e293b;
+        --bg-subtle: #334155;
+        --text-primary: #f8fafc;
+        --text-secondary: #cbd5e1;
+        --accent-primary: #60a5fa;
+        --accent-primary-hover: #93c5fd;
+        --accent-border: #475569;
+        --focus-ring: #fbbf24;
+        --table-stripe: #162032;
+        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+      }
+    }
+
+    /* Base Reset & Typography */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 100%; /* Respects user's browser font size settings */
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      color: var(--text-primary);
+      background-color: var(--bg-page);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Skip Link for Keyboard & Screen Reader Users */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 1rem;
+      z-index: 1000;
+      padding: 0.75rem 1.25rem;
+      background-color: var(--accent-primary);
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 var(--radius) var(--radius);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .skip-link {
+        color: #0f172a;
+      }
+    }
+
+    .skip-link:focus {
+      top: 0;
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* Global High-Visibility Focus Indicator */
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    /* Layout Containers */
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Header */
+    .site-header {
+      background-color: var(--bg-surface);
+      border-bottom: 4px solid var(--accent-primary);
+      padding: 2.5rem 0 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .site-header .eyebrow {
+      display: inline-block;
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .site-header h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .site-header .lead {
+      margin: 0;
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+      max-width: 72ch;
+    }
+
+    /* Table of Contents Navigation */
+    .toc-nav {
+      margin: 2rem 0;
+      padding: 1.25rem 1.5rem;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--accent-border);
+      border-left: 4px solid var(--accent-primary);
+      border-radius: var(--radius);
+    }
+
+    .toc-nav h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.125rem;
+      color: var(--text-primary);
+    }
+
+    .toc-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.4rem 1.5rem;
+    }
+
+    .toc-list a {
+      color: var(--accent-primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 500;
+    }
+
+    .toc-list a:hover {
+      color: var(--accent-primary-hover);
+    }
+
+    /* Main Content Sections */
+    main {
+      padding-bottom: 3.5rem;
+    }
+
+    .guide-section {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius);
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .guide-section h2 {
+      margin-top: 0;
+      margin-bottom: 0.75rem;
+      font-size: 1.5rem;
+      line-height: 1.3;
+      color: var(--accent-primary);
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--bg-subtle);
+    }
+
+    .guide-section p {
+      margin-top: 0;
+      margin-bottom: 1rem;
+      max-width: 74ch;
+    }
+
+    .guide-section ul,
+    .guide-section ol {
+      margin-top: 0.5rem;
+      margin-bottom: 0.75rem;
+      padding-left: 1.5rem;
+      max-width: 74ch;
+    }
+
+    .guide-section li {
+      margin-bottom: 0.75rem;
+    }
+
+    .guide-section li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Responsive Accessible Data Table */
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 1.25rem;
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      text-align: left;
+      font-size: 0.96875rem;
+    }
+
+    caption {
+      text-align: left;
+      font-weight: 700;
+      padding: 0.875rem 1rem;
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--accent-border);
+    }
+
+    thead th {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      font-weight: 700;
+      padding: 0.875rem 1rem;
+      border-bottom: 2px solid var(--accent-border);
+    }
+
+    tbody th[scope="row"] {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    th, td {
+      padding: 0.875rem 1rem;
+      border-bottom: 1px solid var(--accent-border);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: var(--table-stripe);
+    }
+
+    tbody tr:last-child th,
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Checklist Callout Styling */
+    .checklist-section {
+      border-left: 5px solid var(--accent-primary);
+      background-color: var(--bg-surface);
+    }
+
+    /* Keyboard key indicator */
+    kbd {
+      display: inline-block;
+      padding: 0.1rem 0.4rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875em;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--accent-border);
+      border-radius: 4px;
+      color: var(--text-primary);
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--accent-border);
+      padding: 1.5rem 0;
+      text-align: center;
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+    }
+
+    .back-to-top {
+      display: inline-block;
+      margin-top: 0.5rem;
+      color: var(--accent-primary);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 640px) {
+      .guide-section {
+        padding: 1.25rem;
+      }
+      .site-header {
+        padding: 1.75rem 0 1.5rem;
+      }
+    }
+
+    /* Print Friendly */
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+        font-size: 11pt;
+      }
+      .skip-link, .toc-nav, .back-to-top {
+        display: none;
+      }
+      .guide-section {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Skip Navigation Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Page Header -->
+  <header class="site-header" id="top">
+    <div class="container">
+      <span class="eyebrow">Accessible ICT &amp; Public-Sector Workflows</span>
+      <h1>Assistive Technology Guide for Visually Impaired Government Employees in Kerala</h1>
+      <p class="lead">
+        Empowering visually impaired employees in Kerala’s government sector requires more than standard global accessibility tools. Official workflows involve bilingual correspondence (English and Malayalam), scanned PDFs, legacy web portals, and administrative systems. Below is a curated breakdown of essential software, hardware, and state-level support mechanisms designed to create an independent, high-productivity workspace.
+      </p>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Table of Contents -->
+    <nav class="toc-nav" aria-label="Page contents">
+      <h2>On this page</h2>
+      <ol class="toc-list">
+        <li><a href="#screen-readers">Screen Readers &amp; Speech Synthesizers</a></li>
+        <li><a href="#malayalam-ocr">Malayalam OCR &amp; Document Tools</a></li>
+        <li><a href="#magnification">Screen Magnification &amp; Low-Vision Aids</a></li>
+        <li><a href="#mobile-apps">Essential Mobile Apps</a></li>
+        <li><a href="#hardware">Recommended Hardware Peripherals</a></li>
+        <li><a href="#schemes-compliance">Kerala Govt. Support &amp; Compliance</a></li>
+        <li><a href="#it-checklist">IT Administrator Checklist</a></li>
+      </ol>
+    </nav>
+
+    <!-- Main Guide Content -->
+    <main id="main-content" tabindex="-1">
+
+      <!-- Section 1: Screen Readers -->
+      <section class="guide-section" id="screen-readers" aria-labelledby="heading-screen-readers">
+        <h2 id="heading-screen-readers">1. Screen Readers &amp; Speech Synthesizers (Desktop)</h2>
+        <p>Screen readers convert on-screen text, buttons, menus, and documents into synthesized speech or Braille output.</p>
+
+        <div class="table-wrapper" role="region" aria-label="Desktop screen readers comparison table" tabindex="0">
+          <table>
+            <caption>Comparison of recommended desktop screen readers and speech synthesizers</caption>
+            <thead>
+              <tr>
+                <th scope="col">Software</th>
+                <th scope="col">Platform</th>
+                <th scope="col">Cost</th>
+                <th scope="col">Key Advantages for Kerala Govt. Offices</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">NVDA (NonVisual Desktop Access)</th>
+                <td>Windows</td>
+                <td>Free &amp; Open Source</td>
+                <td>The most widely adopted tool in Indian public offices. Lightweight, supports portable USB installation, works seamlessly with MS Office/LibreOffice, and integrates well with Malayalam TTS add-ons.</td>
+              </tr>
+              <tr>
+                <th scope="row">JAWS (Job Access With Speech)</th>
+                <td>Windows</td>
+                <td>Commercial</td>
+                <td>Industry standard for complex enterprise web apps, Excel spreadsheets, and legacy government portals due to its powerful scripting capabilities.</td>
+              </tr>
+              <tr>
+                <th scope="row">Orca</th>
+                <td>Linux (Ubuntu/Debian)</td>
+                <td>Free &amp; Open Source</td>
+                <td>Essential for Kerala government offices using FOSS-based Linux desktops (often promoted by state IT initiatives).</td>
+              </tr>
+              <tr>
+                <th scope="row">Narrator</th>
+                <td>Windows 10/11</td>
+                <td>Built-in (Free)</td>
+                <td>Useful as a reliable backup screen reader when working on a colleague's PC or during system troubleshooting.</td>
+              </tr>
+              <tr>
+                <th scope="row">eSpeak NG / Sarvam / Natural TTS</th>
+                <td>Cross-platform</td>
+                <td>Free / API-based</td>
+                <td>Provides Malayalam speech synthesis. Standard built-in Windows/Android voices often struggle with natural Malayalam pronunciation, making dedicated Indian-language TTS engines vital.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 2: Malayalam OCR -->
+      <section class="guide-section" id="malayalam-ocr" aria-labelledby="heading-ocr">
+        <h2 id="heading-ocr">2. Malayalam OCR &amp; Document Accessibility Tools</h2>
+        <p>Government offices rely heavily on scanned physical circulars, government orders (GOs), and handwritten notes. Standard screen readers cannot read image-based PDFs unless they are converted via <strong>Optical Character Recognition (OCR)</strong>.</p>
+        <ul>
+          <li><strong>Lekha OCR &amp; DHRITI (by ICFOSS, Kerala):</strong> Developed specifically for the state by the International Centre for Free and Open Source Software (ICFOSS), <em>Lekha OCR</em> converts scanned Malayalam document images into editable Unicode text, with built-in cropping and skew correction.</li>
+          <li><strong>Tesseract OCR (Malayalam Language Pack):</strong> A free, open-source engine that can be paired with desktop tools to extract Malayalam and English text from bulk scanned files.</li>
+          <li><strong>Google Lens &amp; Seeing AI (Mobile):</strong> Fast, on-the-spot tools for employees to point a smartphone camera at a physical file, register, or printed circular and have it read aloud immediately.</li>
+          <li><strong>AI-Powered Document Pipelines (e.g., Sarvam Doc Agents / Vision):</strong> Modern OCR platforms designed for Indian languages that preserve complex government layouts like tables, multi-column orders, and forms while converting them into readable audio.</li>
+          <li><strong>Microsoft Lens / Adobe Scan:</strong> Useful for digitizing paper documents cleanly before running OCR or uploading them to digital file-movement systems.</li>
+        </ul>
+      </section>
+
+      <!-- Section 3: Magnification -->
+      <section class="guide-section" id="magnification" aria-labelledby="heading-magnification">
+        <h2 id="heading-magnification">3. Screen Magnification &amp; Low-Vision Aids</h2>
+        <p>For employees with partial sight or low vision, visual enhancement reduces eye strain and accelerates reading:</p>
+        <ul>
+          <li><strong>Windows Magnifier (Built-in):</strong> Allows zooming up to 1600%, color inversion (dark mode for high contrast), and cursor tracking.</li>
+          <li><strong>ZoomText:</strong> A commercial magnifier/reader hybrid offering smooth font smoothing, customizable color filters, and dual-monitor support.</li>
+          <li><strong>ChromeVis / High-Contrast Browser Extensions:</strong> Useful for enlarging selected web text and altering background/foreground colors while navigating government portals.</li>
+        </ul>
+      </section>
+
+      <!-- Section 4: Mobile Apps -->
+      <section class="guide-section" id="mobile-apps" aria-labelledby="heading-mobile">
+        <h2 id="heading-mobile">4. Essential Mobile Apps (Android &amp; iOS)</h2>
+        <p>Smartphones act as portable productivity assistants for commuting, meetings, and reading physical paperwork.</p>
+        <ul>
+          <li><strong>TalkBack (Android) / VoiceOver (iOS):</strong> Built-in mobile screen readers with full gesture navigation and Malayalam language support.</li>
+          <li><strong>Envision AI / Be My Eyes:</strong> <em>Be My Eyes</em> connects users to sighted volunteers or AI vision assistants ("Be My AI") for quick visual verification (e.g., checking a printout layout or reading a whiteboard).</li>
+          <li><strong>Indian Currency Readers (e.g., RBI MANI App):</strong> Helps visually impaired staff quickly identify Indian currency denominations.</li>
+          <li><strong>DAISY Players:</strong> Used for reading accessible digital talking books, training manuals, and government acts/rules.</li>
+        </ul>
+      </section>
+
+      <!-- Section 5: Hardware -->
+      <section class="guide-section" id="hardware" aria-labelledby="heading-hardware">
+        <h2 id="heading-hardware">5. Recommended Hardware Peripherals</h2>
+        <p>Software works best when paired with ergonomic, reliable hardware:</p>
+        <ul>
+          <li><strong>Refreshable Braille Display (e.g., Focus Blue, Orbit Reader):</strong> Connects via USB or Bluetooth to a PC or phone, translating on-screen text into tactile Braille. Essential for proofreading Malayalam/English drafts, numbers, and tables.</li>
+          <li><strong>Bone-Conduction Headphones or Single-Ear Headsets:</strong> Allows the employee to hear their screen reader clearly while keeping their other ear open to listen to colleagues, supervisors, and office announcements.</li>
+          <li><strong>Dedicated Tactile Mechanical Keyboard:</strong> Provides distinct physical key travel and easily identifiable home-row bumps (<kbd>F</kbd> and <kbd>J</kbd> keys) for fast, error-free touch typing.</li>
+          <li><strong>Flatbed Document Scanner (or Portable Overhead Scanner):</strong> Enables instant digitization of physical inward/outward dak files right at the employee's desk.</li>
+        </ul>
+      </section>
+
+      <!-- Section 6: Kerala Govt Support -->
+      <section class="guide-section" id="schemes-compliance" aria-labelledby="heading-schemes">
+        <h2 id="heading-schemes">6. Kerala Government Support, Schemes &amp; Compliance</h2>
+        <p>When deploying assistive technology in Kerala government offices, departments and employees can leverage several official frameworks:</p>
+        <ul>
+          <li><strong>GIGW &amp; WCAG 2.0/2.1 AA Compliance:</strong> Under the <em>Guidelines for Indian Government Websites (GIGW)</em>, state portals and internal office applications are required to be screen-reader friendly.</li>
+          <li><strong>RPwD Act 2016 (Rights of Persons with Disabilities Act):</strong> Mandates reasonable accommodation in the workplace, including providing necessary assistive software and hardware to government employees with 40% or more disability.</li>
+          <li><strong>State Welfare Initiatives (SJD / KSHPWC):</strong> Through the Social Justice Department and the Kerala State Handicapped Persons Welfare Corporation (KSHPWC), schemes such as <strong>Kazhcha</strong> and the <strong>Scheme for Providing Assistive Devices</strong> have supported the distribution of voice-enhanced smartphones, laptops, DAISY players, and talking calculators. <em>(Applications are typically routed via the <strong>SUNEETHI</strong> online portal.)</em></li>
+          <li><strong>Training &amp; Technical Support:</strong> Organizations like the <strong>Kerala Federation of the Blind (KFB)</strong>, <strong>ICFOSS</strong> (for FOSS/Malayalam tools), and <strong>EnAble India</strong> (via platforms like <em>Blimey</em> for screen-reader-based computer training) provide valuable technical upskilling.</li>
+        </ul>
+      </section>
+
+      <!-- Section 7: IT Admin Checklist -->
+      <section class="guide-section checklist-section" id="it-checklist" aria-labelledby="heading-checklist">
+        <h2 id="heading-checklist">7. Quick Implementation Checklist for Office IT Administrators</h2>
+        <ol>
+          <li><strong>Standardize on NVDA + Malayalam TTS</strong> as the baseline free setup on all Windows workstations used by visually impaired staff.</li>
+          <li><strong>Avoid image-only PDFs:</strong> Instruct clerical staff to share editable Word/LibreOffice files or searchable PDFs whenever circulating notices and GOs.</li>
+          <li><strong>Ensure Keyboard-Only Navigation:</strong> When developing or procuring departmental web apps, verify that every form, dropdown, and "Submit" button can be reached using the <kbd>Tab</kbd> and <kbd>Enter</kbd> keys without a mouse.</li>
+          <li><strong>Provide Dedicated Headsets:</strong> Ensure the employee has a comfortable headset so screen reader audio remains private and doesn't disturb the shared workspace.</li>
+        </ol>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>Designed to comply with WCAG 2.1 AA and Guidelines for Indian Government Websites (GIGW).</p>
+      <a href="#top" class="back-to-top">Back to top</a>
+    </div>
+  </footer>
+
+</body>
+</html>
