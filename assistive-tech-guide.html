@@ -317,6 +317,88 @@
       text-underline-offset: 3px;
     }
 
+    /* Site navigation, shared with the other pages */
+    .site-nav {
+      background-color: #0F2B46;
+      color: #ffffff;
+    }
+    .site-nav .container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1.5rem;
+      padding-top: 0.75rem;
+      padding-bottom: 0.75rem;
+    }
+    .site-nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.25rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .site-nav a {
+      display: inline-block;
+      padding: 0.35rem 0;
+      color: #ffffff;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .site-nav a:hover,
+    .site-nav a[aria-current="page"] {
+      text-decoration: underline;
+      text-decoration-color: #fbbf24;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 6px;
+    }
+    .display-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .display-tools button {
+      padding: 0.3rem 0.7rem;
+      font: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #ffffff;
+      background-color: transparent;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .display-tools button:hover { background-color: #1B3F63; }
+
+    .sr-only-live {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    /* High contrast, matching the rest of the site */
+    body.high-contrast {
+      --bg-page: #000000;
+      --bg-surface: #000000;
+      --bg-subtle: #000000;
+      --text-primary: #ffffff;
+      --text-secondary: #ffffff;
+      --accent-primary: #ffff00;
+      --accent-primary-hover: #ffff00;
+      --accent-border: #ffff00;
+      --focus-ring: #ffff00;
+      --table-stripe: #000000;
+    }
+    body.high-contrast .skip-link { color: #000000; }
+    body.high-contrast .site-nav { background-color: #000000; border-bottom: 2px solid #ffff00; }
+    body.high-contrast .site-nav a,
+    body.high-contrast .display-tools button { color: #ffff00; border-color: #ffff00; background-color: #000000; }
+
     /* Mobile Adjustments */
     @media (max-width: 640px) {
       .guide-section {
@@ -334,7 +416,7 @@
         color: #000000;
         font-size: 11pt;
       }
-      .skip-link, .toc-nav, .back-to-top {
+      .skip-link, .site-nav, .toc-nav, .back-to-top {
         display: none;
       }
       .guide-section {
@@ -347,9 +429,32 @@
   </style>
 </head>
 <body>
+  <script src="assets/site.js"></script>
+  <div id="a11y-announcer" class="sr-only-live" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Skip Navigation Link -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Site navigation -->
+  <div class="site-nav">
+    <div class="container">
+      <nav aria-label="Main Navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="orders.html">Orders &amp; Circulars</a></li>
+          <li><a href="tools.html">Tools &amp; Software</a></li>
+          <li><a href="assistive-tech-guide.html" aria-current="page">Tech Guide</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="display-tools" role="group" aria-label="Display Settings">
+        <button type="button" id="font-decrease" aria-label="Decrease font size">A-</button>
+        <button type="button" id="font-reset" aria-label="Reset font size to default">A</button>
+        <button type="button" id="font-increase" aria-label="Increase font size">A+</button>
+        <button type="button" id="contrast-toggle" aria-pressed="false">High Contrast</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Page Header -->
   <header class="site-header" id="top">

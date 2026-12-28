@@ -1,161 +1,21 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth" id="top">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>KFB Employees Forum | Kerala Federation of the Blind Employees Forum</title>
   <meta name="description" content="Official portal for the Kerala Federation of the Blind Employees Forum serving visually impaired Central and State Government employees in Kerala with orders, circulars, and assistive tools.">
 
-  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            kfb: {
-              navy: '#0F2B46',
-              navyLight: '#1B3F63',
-              amber: '#D97706',
-              amberHover: '#B45309',
-              slate: '#F8FAFC',
-            }
-          }
-        }
-      }
-    }
-  </script>
-
-  <style>
-    :root {
-      font-size: 16px;
-    }
-
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #FFFFFF;
-      color: #0F2B46;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    *:focus-visible {
-      outline: 3px solid #D97706 !important;
-      outline-offset: 2px !important;
-      border-radius: 4px;
-    }
-
-    .skip-link {
-      position: absolute;
-      top: -100px;
-      left: 1rem;
-      z-index: 100;
-      background: #D97706;
-      color: #FFFFFF;
-      padding: 0.75rem 1.25rem;
-      font-weight: 700;
-      border-radius: 0.5rem;
-      transition: top 0.2s ease;
-    }
-    .skip-link:focus {
-      top: 1rem;
-    }
-
-    body.high-contrast {
-      background-color: #000000 !important;
-      color: #FFFFFF !important;
-    }
-
-    body.high-contrast header,
-    body.high-contrast nav,
-    body.high-contrast footer,
-    body.high-contrast section,
-    body.high-contrast .bg-white,
-    body.high-contrast .bg-slate-50,
-    body.high-contrast .bg-kfb-slate,
-    body.high-contrast .bg-kfb-navy,
-    body.high-contrast .bg-kfb-navyLight {
-      background-color: #000000 !important;
-      background-image: none !important;
-      color: #FFFFFF !important;
-      border-color: #FFFF00 !important;
-    }
-
-    body.high-contrast .hc-card {
-      background-color: #000000 !important;
-      border: 2px solid #FFFF00 !important;
-      box-shadow: none !important;
-    }
-
-    body.high-contrast h1,
-    body.high-contrast h2,
-    body.high-contrast h3,
-    body.high-contrast h4,
-    body.high-contrast a,
-    body.high-contrast .text-kfb-amber,
-    body.high-contrast .text-amber-400,
-    body.high-contrast .text-amber-600,
-    body.high-contrast .text-amber-700 {
-      color: #FFFF00 !important;
-    }
-
-    body.high-contrast p,
-    body.high-contrast span,
-    body.high-contrast li,
-    body.high-contrast td,
-    body.high-contrast th,
-    body.high-contrast label {
-      color: #FFFFFF !important;
-    }
-
-    body.high-contrast button,
-    body.high-contrast .btn-primary,
-    body.high-contrast .btn-secondary {
-      background-color: #000000 !important;
-      color: #FFFF00 !important;
-      border: 2px solid #FFFF00 !important;
-    }
-
-    body.high-contrast button:hover,
-    body.high-contrast button.active-tab {
-      background-color: #FFFF00 !important;
-      color: #000000 !important;
-    }
-
-    body.high-contrast input,
-    body.high-contrast select,
-    body.high-contrast textarea {
-      background-color: #000000 !important;
-      color: #FFFF00 !important;
-      border: 2px solid #FFFF00 !important;
-    }
-
-    body.high-contrast *:focus-visible {
-      outline: 3px solid #FFFF00 !important;
-      outline-offset: 3px !important;
-    }
-
-    .sr-only-live {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-  </style>
+  <script src="assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body class="antialiased selection:bg-amber-200 selection:text-kfb-navy">
+  <script src="assets/site.js"></script>
 
   <div id="a11y-announcer" class="sr-only-live" aria-live="polite" aria-atomic="true"></div>
   <a href="#main-content" class="skip-link">Skip to Main Content</a>
@@ -193,7 +53,7 @@
   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
-        <a href="#home" class="flex items-center gap-3 group" aria-label="Kerala Federation of the Blind Employees Forum Home">
+        <a href="index.html" class="flex items-center gap-3 group" aria-label="Kerala Federation of the Blind Employees Forum Home">
           <div class="h-14 w-14 rounded-xl bg-white border border-slate-200 flex items-center justify-center shadow-sm group-hover:border-kfb-amber transition-colors shrink-0 p-0.5">
             <svg class="w-full h-full" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kerala Federation of the Blind official logo">
               <defs>
@@ -231,11 +91,11 @@
         </a>
 
         <nav aria-label="Main Navigation" class="hidden md:flex items-center gap-1 lg:gap-2">
-          <a href="#home" class="px-4 py-2 rounded-lg text-sm font-semibold text-kfb-navy hover:bg-slate-100 hover:text-kfb-amber transition-colors">Home</a>
-          <a href="#orders" class="px-4 py-2 rounded-lg text-sm font-semibold text-kfb-navy hover:bg-slate-100 hover:text-kfb-amber transition-colors">Orders &amp; Circulars</a>
-          <a href="#tools" class="px-4 py-2 rounded-lg text-sm font-semibold text-kfb-navy hover:bg-slate-100 hover:text-kfb-amber transition-colors">Tools &amp; Software</a>
-          <a href="assistive-tech-guide.html" class="px-4 py-2 rounded-lg text-sm font-semibold text-kfb-navy hover:bg-slate-100 hover:text-kfb-amber transition-colors">Tech Guide</a>
-          <a href="#contact" class="ml-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-kfb-amber text-white hover:bg-kfb-amberHover shadow-sm transition-colors">Contact</a>
+          <a href="index.html" aria-current="page" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold text-kfb-navy hover:bg-slate-100 hover:text-kfb-amber transition-colors">Home</a>
+          <a href="orders.html" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold text-kfb-navy hover:bg-slate-100 hover:text-kfb-amber transition-colors">Orders &amp; Circulars</a>
+          <a href="tools.html" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold text-kfb-navy hover:bg-slate-100 hover:text-kfb-amber transition-colors">Tools &amp; Software</a>
+          <a href="assistive-tech-guide.html" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold text-kfb-navy hover:bg-slate-100 hover:text-kfb-amber transition-colors">Tech Guide</a>
+          <a href="contact.html" class="ml-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-kfb-amber text-white hover:bg-kfb-amberHover shadow-sm transition-colors">Contact</a>
         </nav>
 
         <button type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu" class="md:hidden p-2.5 rounded-lg text-kfb-navy hover:bg-slate-100">
@@ -248,15 +108,15 @@
     </div>
 
     <nav id="mobile-menu" aria-label="Mobile Navigation" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2 shadow-lg">
-      <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-semibold text-kfb-navy hover:bg-slate-100">Home</a>
-      <a href="#orders" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-semibold text-kfb-navy hover:bg-slate-100">Orders &amp; Circulars</a>
-      <a href="#tools" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-semibold text-kfb-navy hover:bg-slate-100">Tools &amp; Software</a>
-      <a href="assistive-tech-guide.html" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-semibold text-kfb-navy hover:bg-slate-100">Tech Guide</a>
-      <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-semibold bg-kfb-amber text-white text-center hover:bg-kfb-amberHover">Contact</a>
+      <a href="index.html" aria-current="page" class="nav-link mobile-nav-link block px-4 py-3 rounded-lg text-base font-semibold text-kfb-navy hover:bg-slate-100">Home</a>
+      <a href="orders.html" class="nav-link mobile-nav-link block px-4 py-3 rounded-lg text-base font-semibold text-kfb-navy hover:bg-slate-100">Orders &amp; Circulars</a>
+      <a href="tools.html" class="nav-link mobile-nav-link block px-4 py-3 rounded-lg text-base font-semibold text-kfb-navy hover:bg-slate-100">Tools &amp; Software</a>
+      <a href="assistive-tech-guide.html" class="nav-link mobile-nav-link block px-4 py-3 rounded-lg text-base font-semibold text-kfb-navy hover:bg-slate-100">Tech Guide</a>
+      <a href="contact.html" class="nav-link mobile-nav-link block px-4 py-3 rounded-lg text-base font-semibold bg-kfb-amber text-white text-center hover:bg-kfb-amberHover">Contact</a>
     </nav>
   </header>
 
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
 
     <!-- HERO SECTION -->
     <section id="home" class="bg-kfb-navy text-white relative overflow-hidden">
@@ -273,10 +133,10 @@
             Your centralized, accessible hub for verified State and Central Government orders, official circulars, assistive technology resources, and collective support from the Kerala Federation of the Blind Employees Forum.
           </p>
           <div class="flex flex-col sm:flex-row gap-4">
-            <a href="#orders" class="btn-primary inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-kfb-amber hover:bg-kfb-amberHover text-white font-bold text-base shadow-lg transition-colors">
+            <a href="orders.html" class="btn-primary inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-kfb-amber hover:bg-kfb-amberHover text-white font-bold text-base shadow-lg transition-colors">
               Browse Orders &amp; Circulars
             </a>
-            <a href="#tools" class="btn-secondary inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold text-base transition-colors">
+            <a href="tools.html" class="btn-secondary inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold text-base transition-colors">
               Explore Tools &amp; Software
             </a>
           </div>
@@ -284,8 +144,62 @@
       </div>
     </section>
 
+    <!-- LATEST RELEASES: filled from assets/orders-data.js -->
+    <section id="latest" aria-labelledby="latest-heading" class="py-16 sm:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div>
+            <h2 id="latest-heading" class="text-3xl sm:text-4xl font-extrabold text-kfb-navy tracking-tight">Latest Releases</h2>
+            <p class="mt-2 text-slate-700">The newest government orders and circulars.</p>
+          </div>
+          <a href="orders.html" class="font-bold text-kfb-amberHover underline underline-offset-4 hover:text-kfb-navy">View all orders</a>
+        </div>
+        <ol id="latest-list" class="divide-y divide-slate-200 border-y border-slate-200"></ol>
+        <noscript><p>Turn on JavaScript to see the list of orders.</p></noscript>
+      </div>
+    </section>
+
+    <!-- WHAT THE NEW ORDERS MEAN -->
+    <section id="entitlements" aria-labelledby="entitlements-heading" class="py-16 sm:py-20 bg-kfb-slate border-y border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 id="entitlements-heading" class="text-3xl sm:text-4xl font-extrabold text-kfb-navy tracking-tight">What the New Orders Mean for You</h2>
+        <div class="mt-10 grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-16">
+          <div class="lg:col-span-3">
+            <h3 class="text-xl font-bold text-kfb-navy">Getting a Windows computer at your office</h3>
+            <p class="mt-3 text-slate-700 leading-relaxed">Kerala Government offices normally use open-source systems. Since 25 July 2026 they may buy a desktop or laptop with licensed Windows for an employee with visual impairment. The order sets these conditions:</p>
+            <ul class="mt-4 space-y-3 list-disc pl-5 text-slate-700 leading-relaxed">
+              <li>The computer is only for employees with visual impairment.</li>
+              <li>The Head of Office or Department confirms that the equipment is required and that Windows is necessary for accessibility.</li>
+              <li>The purchase follows the usual government procurement and financial rules.</li>
+            </ul>
+            <p class="mt-4 text-slate-700 leading-relaxed">It applies to Government Departments, Autonomous Bodies, Public Sector Undertakings and other Government institutions.</p>
+            <p class="mt-4"><a href="G.O.Rt-No.147-2026-ITD.pdf" class="font-bold text-kfb-amberHover underline underline-offset-4 hover:text-kfb-navy">Read G.O.(Rt) No.147/2026/ITD (PDF)</a></p>
+          </div>
+          <div class="lg:col-span-2">
+            <h3 class="text-xl font-bold text-kfb-navy">Vehicle tax exemption limit</h3>
+            <p class="mt-3 text-slate-700 leading-relaxed">Vehicles owned by differently abled persons for their own use are exempt from motor vehicle tax up to a set purchase value.</p>
+            <table class="mt-4 w-full text-left text-slate-700">
+              <caption class="sr-only">Purchase value limit for the exemption, by year of notification</caption>
+              <thead>
+                <tr class="border-b-2 border-slate-300">
+                  <th scope="col" class="py-3 pr-4 font-semibold">Notified</th>
+                  <th scope="col" class="py-3 font-semibold">Purchase value limit</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr><td class="py-3 pr-4">March 2016</td><td class="py-3">5 lakh rupees</td></tr>
+                <tr><td class="py-3 pr-4">January 2018</td><td class="py-3">7 lakh rupees</td></tr>
+                <tr class="font-bold text-kfb-navy"><td class="py-3 pr-4">September 2026</td><td class="py-3">15 lakh rupees</td></tr>
+              </tbody>
+            </table>
+            <p class="mt-4"><a href="G.O.P-No.24-2026-TRANS.pdf" class="font-bold text-kfb-amberHover underline underline-offset-4 hover:text-kfb-navy">Read G.O.(P) No.24/2026/TRANS (PDF)</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ABOUT SECTION -->
-    <section id="about" class="py-16 sm:py-20 bg-white">
+    <section id="about" class="pt-16 sm:pt-20 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
           <span class="text-kfb-amber font-bold text-sm uppercase tracking-wider">About Our Forum</span>
@@ -297,6 +211,26 @@
           </p>
         </div>
       </div>
+    </section>
+
+    <!-- IMAGE GALLERY: filled from assets/gallery-data.js -->
+    <section id="gallery" aria-labelledby="gallery-heading" class="py-16 sm:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 id="gallery-heading" class="text-3xl sm:text-4xl font-extrabold text-kfb-navy tracking-tight">Image Gallery</h2>
+        <p class="mt-2 mb-8 text-slate-700">Every picture has a written description for screen readers. Select a picture to enlarge it.</p>
+        <ul id="gallery-list" class="gallery-grid"></ul>
+      </div>
+
+      <dialog id="gallery-dialog" class="gallery-dialog" aria-labelledby="gallery-dialog-caption">
+        <img id="gallery-dialog-img" src="data:," alt="">
+        <p id="gallery-dialog-caption" class="mt-4 text-lg font-bold"></p>
+        <p id="gallery-dialog-desc" class="mt-1"></p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <button type="button" id="gallery-prev" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-kfb-navy font-semibold">Previous</button>
+          <button type="button" id="gallery-next" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-kfb-navy font-semibold">Next</button>
+          <button type="button" id="gallery-close" class="ml-auto px-4 py-2 rounded-lg bg-kfb-navy hover:bg-kfb-navyLight text-white font-semibold">Close</button>
+        </div>
+      </dialog>
     </section>
 
     <!-- OFFICE BEARERS -->
@@ -346,114 +280,6 @@
       </div>
     </section>
 
-    <!-- ORDERS & CIRCULARS SECTION -->
-    <section id="orders" class="py-16 sm:py-20 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="mb-8">
-          <span class="text-kfb-amber font-bold text-sm uppercase tracking-wider">Official Repository</span>
-          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-kfb-navy tracking-tight">Orders &amp; Circulars</h2>
-          <p class="mt-2 text-slate-600">Search and filter government orders and service circulars.</p>
-        </div>
-
-        <div class="mb-8 space-y-4">
-          <div class="relative max-w-xl">
-            <label for="order-search" class="sr-only">Search orders and circulars</label>
-            <input type="search" id="order-search" placeholder="Search by title, order number, or keyword..." class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 bg-kfb-slate text-kfb-navy placeholder-slate-500 focus:bg-white transition-colors">
-            <svg class="w-5 h-5 text-slate-500 absolute left-3.5 top-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-            </svg>
-          </div>
-
-          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter orders by category">
-            <button type="button" data-filter="All" class="filter-tab active-tab px-4 py-2 rounded-lg text-sm font-semibold bg-kfb-navy text-white transition-colors">All</button>
-            <button type="button" data-filter="Central Govt" class="filter-tab px-4 py-2 rounded-lg text-sm font-semibold bg-slate-100 text-kfb-navy hover:bg-slate-200 transition-colors">Central Govt</button>
-            <button type="button" data-filter="State Govt" class="filter-tab px-4 py-2 rounded-lg text-sm font-semibold bg-slate-100 text-kfb-navy hover:bg-slate-200 transition-colors">State Govt</button>
-            <button type="button" data-filter="KFB" class="filter-tab px-4 py-2 rounded-lg text-sm font-semibold bg-slate-100 text-kfb-navy hover:bg-slate-200 transition-colors">KFB</button>
-            <button type="button" data-filter="Accessibility" class="filter-tab px-4 py-2 rounded-lg text-sm font-semibold bg-slate-100 text-kfb-navy hover:bg-slate-200 transition-colors">Accessibility</button>
-            <button type="button" data-filter="Service Rules" class="filter-tab px-4 py-2 rounded-lg text-sm font-semibold bg-slate-100 text-kfb-navy hover:bg-slate-200 transition-colors">Service Rules</button>
-          </div>
-        </div>
-
-        <div class="hc-card overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
-          <table class="w-full text-left border-collapse">
-            <caption class="sr-only">List of government orders and circulars for visually impaired employees</caption>
-            <thead class="bg-kfb-slate border-b border-slate-200">
-              <tr>
-                <th scope="col" class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-kfb-navy">Order No.</th>
-                <th scope="col" class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-kfb-navy">Date</th>
-                <th scope="col" class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-kfb-navy">Category</th>
-                <th scope="col" class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-kfb-navy">Title / Subject</th>
-                <th scope="col" class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-kfb-navy text-right">Action</th>
-              </tr>
-            </thead>
-            <tbody id="orders-tbody" class="divide-y divide-slate-200 bg-white"></tbody>
-          </table>
-          <div id="orders-empty" class="hidden p-10 text-center text-slate-600">
-            No matching orders or circulars found. Try clearing your search or selecting a different category.
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TOOLS & SOFTWARE SECTION -->
-    <section id="tools" class="py-16 sm:py-20 bg-kfb-slate border-y border-slate-200">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl mb-12">
-          <span class="text-kfb-amber font-bold text-sm uppercase tracking-wider">Assistive Technology</span>
-          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-kfb-navy tracking-tight">Tools &amp; Software</h2>
-          <p class="mt-3 text-slate-600">Essential screen readers, OCR utilities, Braille translators, and Malayalam accessibility tools.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <article class="hc-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-            <span class="inline-block px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-100 text-amber-800 mb-3">Screen Reader • Windows</span>
-            <h3 class="text-xl font-bold text-kfb-navy mb-2">NVDA (NonVisual Desktop Access)</h3>
-            <p class="text-sm text-slate-600 mb-4">Free, open-source Windows screen reader with strong support for eOffice, browsers, and Microsoft Office.</p>
-            <a href="https://www.nvaccess.org/" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-kfb-amber hover:underline">Visit NV Access &rarr;</a>
-          </article>
-
-          <article class="hc-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-            <span class="inline-block px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-100 text-amber-800 mb-3">Screen Reader • Windows</span>
-            <h3 class="text-xl font-bold text-kfb-navy mb-2">JAWS</h3>
-            <p class="text-sm text-slate-600 mb-4">Industry-standard commercial screen reader widely used across government offices and enterprise portals.</p>
-            <a href="https://www.freedomscientific.com/products/software/jaws/" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-kfb-amber hover:underline">Visit Freedom Scientific &rarr;</a>
-          </article>
-
-          <article class="hc-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-            <span class="inline-block px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-100 text-amber-800 mb-3">Mobile • Android / iOS</span>
-            <h3 class="text-xl font-bold text-kfb-navy mb-2">TalkBack &amp; VoiceOver</h3>
-            <p class="text-sm text-slate-600 mb-4">Built-in mobile screen readers offering touch navigation and OCR support for everyday official communication.</p>
-          </article>
-        </div>
-
-        <!-- Link to Assistive Technology Guide -->
-        <div class="mt-10 text-center">
-          <a href="assistive-tech-guide.html" class="btn-primary inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-kfb-navy hover:bg-kfb-navyLight text-white font-bold text-base shadow-md transition-colors">
-            Read the Full Assistive Technology Guide &rarr;
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT SECTION -->
-    <section id="contact" class="py-16 sm:py-20 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl">
-          <span class="text-kfb-amber font-bold text-sm uppercase tracking-wider">Get In Touch</span>
-          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-kfb-navy tracking-tight">Contact KFB Employees Forum</h2>
-          <div class="mt-6 space-y-4">
-            <p class="text-slate-700">
-              <strong>Phone:</strong>
-              <a href="tel:8138230198" class="text-kfb-amber font-semibold hover:underline ml-1">8138230198</a>
-            </p>
-            <p class="text-slate-700">
-              <strong>Email:</strong>
-              <a href="mailto:kfbemployeesforumofficial@gmail.com" class="text-kfb-amber font-semibold hover:underline ml-1">kfbemployeesforumofficial@gmail.com</a>
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
 
   </main>
 
@@ -461,162 +287,12 @@
   <footer class="bg-kfb-navy text-slate-200 py-8 border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
       <p>&copy; 2026 Kerala Federation of the Blind Employees Forum. All rights reserved.</p>
-      <a href="#home" class="hover:text-amber-400 underline underline-offset-2">Back to top</a>
+      <a href="#top" class="hover:text-amber-400 underline underline-offset-2">Back to top</a>
     </div>
   </footer>
 
-  <script>
-    // 1. Orders Data (Add new PDFs at the top of this list)
-    const ordersData = [
-      {
-        orderNo: "G.O.Rt No.147-2026-ITD",
-        date: "25-07-2026",
-        category: "State Govt",
-        title: "Procurement of Windows-based desktops/laptops exclusively for use by visually impaired",
-        pdfUrl: "https://drive.google.com/open?id=1FXRwcDa0cqZethSqjeH2zetmPyHOsSeK&usp=drive_copy"
-      },
-      {
-        orderNo: "G.O.P-No.24/2026/TRANS",
-        date: "18-09-2026",
-        category: "State Govt",
-        title: "Three wheelers, motor cycles and motor cars which are owned by the differently abled persons for their own use were exempted from payment of tax payable for vehicles under 15 lakhs",
-        pdfUrl: "https://drive.google.com/open?id=1swmcqGuUc6IgfWc2lUdosiTKwfAO-5K3&usp=drive_copy"
-      }
-    ];
-
-    const ordersTbody = document.getElementById("orders-tbody");
-    const ordersEmpty = document.getElementById("orders-empty");
-    const searchInput = document.getElementById("order-search");
-    const filterTabs = document.querySelectorAll(".filter-tab");
-    const announcer = document.getElementById("a11y-announcer");
-
-    let activeFilter = "All";
-
-    function announce(message) {
-      if (!announcer) return;
-      announcer.textContent = "";
-      setTimeout(() => {
-        announcer.textContent = message;
-      }, 50);
-    }
-
-    function renderOrders() {
-      const query = searchInput.value.trim().toLowerCase();
-      const filtered = ordersData.filter(order => {
-        const matchesCategory = activeFilter === "All" || order.category === activeFilter;
-        const matchesQuery =
-          !query ||
-          order.orderNo.toLowerCase().includes(query) ||
-          order.title.toLowerCase().includes(query) ||
-          order.category.toLowerCase().includes(query) ||
-          order.date.toLowerCase().includes(query);
-        return matchesCategory && matchesQuery;
-      });
-
-      ordersTbody.innerHTML = "";
-
-      if (filtered.length === 0) {
-        ordersEmpty.classList.remove("hidden");
-        return;
-      }
-
-      ordersEmpty.classList.add("hidden");
-
-      filtered.forEach(order => {
-        const tr = document.createElement("tr");
-        tr.className = "hover:bg-slate-50 transition-colors";
-
-        const actionHtml = order.pdfUrl
-          ? `<a href="${order.pdfUrl}" target="_blank" rel="noopener noreferrer" download class="inline-flex items-center px-3 py-1.5 rounded-lg bg-kfb-amber hover:bg-kfb-amberHover text-white text-xs font-semibold transition-colors">Download PDF</a>`
-          : `<span class="text-xs text-slate-400">No PDF</span>`;
-
-        tr.innerHTML = `
-          <td class="px-6 py-4 text-sm font-semibold text-kfb-navy whitespace-nowrap">${order.orderNo}</td>
-          <td class="px-6 py-4 text-sm text-slate-600 whitespace-nowrap">${order.date}</td>
-          <td class="px-6 py-4 text-sm whitespace-nowrap">
-            <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">${order.category}</span>
-          </td>
-          <td class="px-6 py-4 text-sm text-slate-700">${order.title}</td>
-          <td class="px-6 py-4 text-sm text-right whitespace-nowrap">${actionHtml}</td>
-        `;
-        ordersTbody.appendChild(tr);
-      });
-    }
-
-    // Filter tabs
-    filterTabs.forEach(tab => {
-      tab.addEventListener("click", () => {
-        activeFilter = tab.getAttribute("data-filter");
-        filterTabs.forEach(t => {
-          t.classList.remove("active-tab", "bg-kfb-navy", "text-white");
-          t.classList.add("bg-slate-100", "text-kfb-navy");
-        });
-        tab.classList.add("active-tab", "bg-kfb-navy", "text-white");
-        tab.classList.remove("bg-slate-100", "text-kfb-navy");
-        renderOrders();
-        announce(`Filtered orders by ${activeFilter}`);
-      });
-    });
-
-    // Search input
-    searchInput.addEventListener("input", renderOrders);
-
-    // Font size controls
-    let currentFontSize = 16;
-    document.getElementById("font-increase").addEventListener("click", () => {
-      if (currentFontSize < 22) {
-        currentFontSize += 2;
-        document.documentElement.style.fontSize = currentFontSize + "px";
-        announce(`Font size increased to ${currentFontSize} pixels`);
-      }
-    });
-    document.getElementById("font-decrease").addEventListener("click", () => {
-      if (currentFontSize > 12) {
-        currentFontSize -= 2;
-        document.documentElement.style.fontSize = currentFontSize + "px";
-        announce(`Font size decreased to ${currentFontSize} pixels`);
-      }
-    });
-    document.getElementById("font-reset").addEventListener("click", () => {
-      currentFontSize = 16;
-      document.documentElement.style.fontSize = "16px";
-      announce("Font size reset to default");
-    });
-
-    // High contrast toggle
-    const contrastBtn = document.getElementById("contrast-toggle");
-    contrastBtn.addEventListener("click", () => {
-      const enabled = document.body.classList.toggle("high-contrast");
-      contrastBtn.setAttribute("aria-pressed", enabled ? "true" : "false");
-      announce(enabled ? "High contrast mode enabled" : "High contrast mode disabled");
-    });
-
-    // Mobile menu toggle
-    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
-    const mobileMenu = document.getElementById("mobile-menu");
-    const iconOpen = document.getElementById("menu-icon-open");
-    const iconClose = document.getElementById("menu-icon-close");
-    const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
-
-    mobileMenuBtn.addEventListener("click", () => {
-      const isExpanded = mobileMenuBtn.getAttribute("aria-expanded") === "true";
-      mobileMenuBtn.setAttribute("aria-expanded", String(!isExpanded));
-      mobileMenu.classList.toggle("hidden");
-      iconOpen.classList.toggle("hidden");
-      iconClose.classList.toggle("hidden");
-    });
-
-    mobileNavLinks.forEach(link => {
-      link.addEventListener("click", () => {
-        mobileMenu.classList.add("hidden");
-        mobileMenuBtn.setAttribute("aria-expanded", "false");
-        iconOpen.classList.remove("hidden");
-        iconClose.classList.add("hidden");
-      });
-    });
-
-    // Initial render of the orders table on page load
-    renderOrders();
-  </script>
+  <script src="assets/orders-data.js"></script>
+  <script src="assets/gallery-data.js"></script>
+  <script src="assets/home.js"></script>
 </body>
 </html>
