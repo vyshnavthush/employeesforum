@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" id="top">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tools &amp; Software | KFB Employees Forum</title>
+  <meta name="description" content="Screen readers and assistive software for visually impaired government employees in Kerala.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-kfb-navy">
+  <script src="assets/site.js"></script>
+
+  <div id="a11y-announcer" class="sr-only-live" aria-live="polite" aria-atomic="true"></div>
+  <a href="#main-content" class="skip-link">Skip to Main Content</a>
+
+  <!-- Top Accessibility Utility Bar -->
+  <div class="bg-kfb-navy text-white text-sm border-b border-white/10" role="region" aria-label="Accessibility Tools">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <a href="#main-content" class="hover:text-amber-400 underline underline-offset-2 font-medium transition-colors">
+          Skip to Main Content
+        </a>
+        <span class="text-white/30 hidden sm:inline" aria-hidden="true">|</span>
+        <span class="hidden sm:inline text-slate-200 text-xs">Official Portal for Visually Impaired Govt. Employees</span>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-4" role="group" aria-label="Display Settings">
+        <div class="flex items-center gap-1" role="group" aria-label="Font size controls">
+          <span class="text-xs text-slate-300 mr-1 hidden md:inline">Text Size:</span>
+          <button type="button" id="font-decrease" aria-label="Decrease font size" class="px-2 py-1 rounded bg-white/10 hover:bg-kfb-amber hover:text-white font-semibold text-xs transition-colors">A-</button>
+          <button type="button" id="font-reset" aria-label="Reset font size to default" class="px-2 py-1 rounded bg-white/10 hover:bg-kfb-amber hover:text-white font-semibold text-xs transition-colors">A</button>
+          <button type="button" id="font-increase" aria-label="Increase font size" class="px-2 py-1 rounded bg-white/10 hover:bg-kfb-amber hover:text-white font-semibold text-xs transition-colors">A+</button>
+        </div>
+
+        <button type="button" id="contrast-toggle" aria-pressed="false" class="px-3 py-1 rounded bg-kfb-amber hover:bg-kfb-amberHover text-white font-semibold text-xs flex items-center gap-1.5 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v18m0-18a9 9 0 110 18 9 9 0 010-18z"></path>
+          </svg>
+          <span>High Contrast</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Header & Navigation -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="flex items-center gap-3 group" aria-label="Kerala Federation of the Blind Employees Forum Home">
+          <div class="h-14 w-14 rounded-xl bg-white border border-slate-200 flex items-center justify-center shadow-sm group-hover:border-kfb-amber transition-colors shrink-0 p-0.5">
+            <svg class="w-full h-full" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kerala Federation of the Blind official logo">
+              <defs>
+                <path id="kfb-arc-equality" d="M 30,108 A 70,70 0 0,1 85,32" />
+                <path id="kfb-arc-opportunity" d="M 115,32 A 70,70 0 0,1 170,108" />
+                <path id="kfb-arc-security" d="M 48,154 A 72,72 0 0,0 152,154" />
+              </defs>
+              <circle cx="100" cy="100" r="98" fill="#FFFFFF" />
+              <circle cx="100" cy="100" r="64" fill="#0F2B46" />
+              <text fill="#0F2B46" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="1.2">
+                <textPath href="#kfb-arc-equality" startOffset="50%" text-anchor="middle">EQUALITY</textPath>
+              </text>
+              <text fill="#0F2B46" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="800" letter-spacing="0.8">
+                <textPath href="#kfb-arc-opportunity" startOffset="50%" text-anchor="middle">OPPORTUNITY</textPath>
+              </text>
+              <text fill="#0F2B46" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="1.5">
+                <textPath href="#kfb-arc-security" startOffset="50%" text-anchor="middle">SECURITY</textPath>
+              </text>
+              <polygon points="100,26 164,136 36,136" fill="#FFFFFF" stroke="#0F2B46" stroke-width="1.5" stroke-linejoin="round" />
+              <path d="M 55,104 C 72,76 128,76 145,104 C 128,130 72,130 55,104 Z" fill="#FFFFFF" stroke="#0F2B46" stroke-width="1.8" stroke-linejoin="round" />
+              <circle cx="100" cy="104" r="14.5" fill="#0F2B46" />
+              <text x="73" y="112" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="900" fill="#0F2B46" text-anchor="middle">K</text>
+              <text x="100" y="112" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="900" fill="#FFFFFF" text-anchor="middle">F</text>
+              <text x="127" y="112" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="900" fill="#0F2B46" text-anchor="middle">B</text>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-extrabold text-base sm:text-lg text-kfb-navy tracking-tight leading-tight">
+              Kerala Federation of the Blind Employees Forum
+            </span>
+            <span class="text-xs font-medium text-slate-600 leading-tight">
+              Official Portal • Central &amp; State Govt. Employees
+            </span>
+          </div>
+        </a>
+
+        <nav aria-label="Main Navigation" class="hidden md:flex items-center gap-1 lg:gap-2">
+          <a href="index.html" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold text-kfb-navy hover:bg-slate-100 hover:text-kfb-amber transition-colors">Home</a>
+          <a href="orders.html" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold text-kfb-navy hover:bg-slate-100 hover:text-kfb-amber transition-colors">Orders &amp; Circulars</a>
+          <a href="tools.html" aria-current="page" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold text-kfb-navy hover:bg-slate-100 hover:text-kfb-amber transition-colors">Tools &amp; Software</a>
+          <a href="assistive-tech-guide.html" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold text-kfb-navy hover:bg-slate-100 hover:text-kfb-amber transition-colors">Tech Guide</a>
+          <a href="contact.html" class="ml-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-kfb-amber text-white hover:bg-kfb-amberHover shadow-sm transition-colors">Contact</a>
+        </nav>
+
+        <button type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu" class="md:hidden p-2.5 rounded-lg text-kfb-navy hover:bg-slate-100">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            <path id="menu-icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-menu" aria-label="Mobile Navigation" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2 shadow-lg">
+      <a href="index.html" class="nav-link mobile-nav-link block px-4 py-3 rounded-lg text-base font-semibold text-kfb-navy hover:bg-slate-100">Home</a>
+      <a href="orders.html" class="nav-link mobile-nav-link block px-4 py-3 rounded-lg text-base font-semibold text-kfb-navy hover:bg-slate-100">Orders &amp; Circulars</a>
+      <a href="tools.html" aria-current="page" class="nav-link mobile-nav-link block px-4 py-3 rounded-lg text-base font-semibold text-kfb-navy hover:bg-slate-100">Tools &amp; Software</a>
+      <a href="assistive-tech-guide.html" class="nav-link mobile-nav-link block px-4 py-3 rounded-lg text-base font-semibold text-kfb-navy hover:bg-slate-100">Tech Guide</a>
+      <a href="contact.html" class="nav-link mobile-nav-link block px-4 py-3 rounded-lg text-base font-semibold bg-kfb-amber text-white text-center hover:bg-kfb-amberHover">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+
+    <section class="bg-kfb-navy text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">Tools &amp; Software</h1>
+        <p class="mt-4 max-w-3xl text-lg text-slate-200 leading-relaxed">Screen readers for office computers and mobile phones, with links to each maker. The Tech Guide covers Malayalam OCR, magnifiers and hardware.</p>
+      </div>
+    </section>
+
+    <!-- TOOLS & SOFTWARE SECTION -->
+    <section id="tools" class="py-16 sm:py-20 bg-kfb-slate border-y border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="hc-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <span class="inline-block px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-100 text-amber-800 mb-3">Screen Reader • Windows</span>
+            <h2 class="text-xl font-bold text-kfb-navy mb-2">NVDA (NonVisual Desktop Access)</h2>
+            <p class="text-sm text-slate-600 mb-4">Free, open-source Windows screen reader with strong support for eOffice, browsers, and Microsoft Office.</p>
+            <a href="https://www.nvaccess.org/" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-kfb-amber hover:underline">Visit NV Access &rarr;</a>
+          </article>
+
+          <article class="hc-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <span class="inline-block px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-100 text-amber-800 mb-3">Screen Reader • Windows</span>
+            <h2 class="text-xl font-bold text-kfb-navy mb-2">JAWS</h2>
+            <p class="text-sm text-slate-600 mb-4">Industry-standard commercial screen reader widely used across government offices and enterprise portals.</p>
+            <a href="https://www.freedomscientific.com/products/software/jaws/" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-kfb-amber hover:underline">Visit Freedom Scientific &rarr;</a>
+          </article>
+
+          <article class="hc-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <span class="inline-block px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-100 text-amber-800 mb-3">Mobile • Android / iOS</span>
+            <h2 class="text-xl font-bold text-kfb-navy mb-2">TalkBack &amp; VoiceOver</h2>
+            <p class="text-sm text-slate-600 mb-4">Built-in mobile screen readers offering touch navigation and OCR support for everyday official communication.</p>
+          </article>
+        </div>
+
+        <!-- Link to Assistive Technology Guide -->
+        <div class="mt-10 text-center">
+          <a href="assistive-tech-guide.html" class="btn-primary inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-kfb-navy hover:bg-kfb-navyLight text-white font-bold text-base shadow-md transition-colors">
+            Read the Full Assistive Technology Guide &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-kfb-navy text-slate-200 py-8 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <p>&copy; 2026 Kerala Federation of the Blind Employees Forum. All rights reserved.</p>
+      <a href="#top" class="hover:text-amber-400 underline underline-offset-2">Back to top</a>
+    </div>
+  </footer>
+
+</body>
+</html>
