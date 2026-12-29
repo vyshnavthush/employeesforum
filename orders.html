@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders &amp; Circulars | KFB Employees Forum</title>
+  <meta name="description" content="Search and filter verified Kerala State and Central Government orders and official circulars for visually impaired government employees.">
+  <meta property="og:title" content="Orders &amp; Circulars | KFB Employees Forum">
+  <meta property="og:description" content="Search and filter verified Kerala State and Central Government orders and official circulars for visually impaired government employees.">
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            kfb: {
+              navy: '#0F2B46',
+              navyDeep: '#0A2540',
+              navyLight: '#1B3F63',
+              amber: '#D97706',
+              amberHover: '#B45309',
+              slate: '#F8FAFC',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Shared Accessible Stylesheet -->
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-kfb-navy">
+
+  <div id="a11y-announcer" class="sr-only-live" aria-live="polite" aria-atomic="true"></div>
+  <a href="#main-content" class="skip-link">Skip to Main Content</a>
+
+  <!-- Top Accessibility Utility Bar -->
+  <div class="bg-kfb-navy text-white text-sm border-b border-white/10" role="region" aria-label="Accessibility Tools">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <a href="#main-content" class="hover:text-amber-400 underline underline-offset-2 font-medium transition-colors">
+          Skip to Main Content
+        </a>
+        <span class="text-white/30 hidden sm:inline" aria-hidden="true">|</span>
+        <span class="hidden sm:inline text-slate-200 text-xs">Official Portal for Visually Impaired Govt. Employees</span>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-4" role="group" aria-label="Display Settings">
+        <div class="flex items-center gap-1" role="group" aria-label="Font size controls">
+          <span class="text-xs text-slate-300 mr-1 hidden md:inline">Text Size:</span>
+          <button type="button" id="font-decrease" aria-label="Decrease font size" class="px-2 py-1 rounded bg-white/10 hover:bg-kfb-amber hover:text-white font-semibold text-xs transition-colors">A-</button>
+          <button type="button" id="font-reset" aria-label="Reset font size to default" class="px-2 py-1 rounded bg-white/10 hover:bg-kfb-amber hover:text-white font-semibold text-xs transition-colors">A</button>
+          <button type="button" id="font-increase" aria-label="Increase font size" class="px-2 py-1 rounded bg-white/10 hover:bg-kfb-amber hover:text-white font-semibold text-xs transition-colors">A+</button>
+        </div>
+
+        <button type="button" id="contrast-toggle" aria-pressed="false" class="px-3 py-1 rounded bg-kfb-amber hover:bg-kfb-amberHover text-white font-semibold text-xs flex items-center gap-1.5 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v18m0-18a9 9 0 110 18 9 9 0 010-18z"></path>
+          </svg>
+          <span>High Contrast</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Header & Navigation (shared across all pages) -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="flex items-center gap-3 group" aria-label="Kerala Federation of the Blind Employees Forum Home">
+          <div class="kfb-logo-circle h-14 w-14 rounded-full border-2 flex items-center justify-center shadow-sm group-hover:border-kfb-amber transition-colors shrink-0 overflow-hidden p-0.5">
+            <svg class="w-full h-full" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kerala Federation of the Blind official logo">
+              <defs>
+                <path id="kfb-arc-equality" d="M 30,108 A 70,70 0 0,1 85,32" />
+                <path id="kfb-arc-opportunity" d="M 115,32 A 70,70 0 0,1 170,108" />
+                <path id="kfb-arc-security" d="M 48,154 A 72,72 0 0,0 152,154" />
+              </defs>
+              <circle cx="100" cy="100" r="98" fill="#0A2540" />
+              <circle cx="100" cy="100" r="94" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" />
+              <circle cx="100" cy="100" r="64" fill="#0F2B46" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" />
+              <text fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="1.2">
+                <textPath href="#kfb-arc-equality" startOffset="50%" text-anchor="middle">EQUALITY</textPath>
+              </text>
+              <text fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="800" letter-spacing="0.8">
+                <textPath href="#kfb-arc-opportunity" startOffset="50%" text-anchor="middle">OPPORTUNITY</textPath>
+              </text>
+              <text fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="1.5">
+                <textPath href="#kfb-arc-security" startOffset="50%" text-anchor="middle">SECURITY</textPath>
+              </text>
+              <polygon points="100,26 164,136 36,136" fill="#FFFFFF" stroke="#0A2540" stroke-width="1.5" stroke-linejoin="round" />
+              <path d="M 55,104 C 72,76 128,76 145,104 C 128,130 72,130 55,104 Z" fill="#FFFFFF" stroke="#0A2540" stroke-width="1.8" stroke-linejoin="round" />
+              <circle cx="100" cy="104" r="14.5" fill="#0A2540" />
+              <text x="73" y="112" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="900" fill="#0A2540" text-anchor="middle">K</text>
+              <text x="100" y="112" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="900" fill="#FFFFFF" text-anchor="middle">F</text>
+              <text x="127" y="112" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="900" fill="#0A2540" text-anchor="middle">B</text>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-extrabold text-base sm:text-lg text-kfb-navy tracking-tight leading-tight">
+              Kerala Federation of the Blind Employees Forum
+            </span>
+            <span class="text-xs font-medium text-slate-600 leading-tight">
+              Official Portal • Central &amp; State Govt. Employees
+            </span>
+          </div>
+        </a>
+
+        <nav aria-label="Main Navigation" class="hidden md:flex items-center gap-1 lg:gap-2">
+          <a href="index.html" class="px-4 py-2 rounded-lg text-sm font-semibold text-kfb-navy hover:bg-slate-100 hover:text-kfb-amber transition-colors">Home</a>
+          <a href="orders.html" aria-current="page" class="nav-link-active px-4 py-2 rounded-lg text-sm font-semibold transition-colors">Orders &amp; Circulars</a>
+          <a href="index.html#tools" class="px-4 py-2 rounded-lg text-sm font-semibold text-kfb-navy hover:bg-slate-100 hover:text-kfb-amber transition-colors">Tools &amp; Software</a>
+          <a href="assistive-tech-guide.html" class="px-4 py-2 rounded-lg text-sm font-semibold text-kfb-navy hover:bg-slate-100 hover:text-kfb-amber transition-colors">Tech Guide</a>
+          <a href="index.html#contact" class="ml-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-kfb-amber text-white hover:bg-kfb-amberHover shadow-sm transition-colors">Contact</a>
+        </nav>
+
+        <button type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu" class="md:hidden p-2.5 rounded-lg text-kfb-navy hover:bg-slate-100">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            <path id="menu-icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-menu" aria-label="Mobile Navigation" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2 shadow-lg">
+      <a href="index.html" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-semibold text-kfb-navy hover:bg-slate-100">Home</a>
+      <a href="orders.html" aria-current="page" class="mobile-nav-link nav-link-active block px-4 py-3 rounded-lg text-base font-semibold">Orders &amp; Circulars</a>
+      <a href="index.html#tools" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-semibold text-kfb-navy hover:bg-slate-100">Tools &amp; Software</a>
+      <a href="assistive-tech-guide.html" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-semibold text-kfb-navy hover:bg-slate-100">Tech Guide</a>
+      <a href="index.html#contact" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-semibold bg-kfb-amber text-white text-center hover:bg-kfb-amberHover">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+
+    <!-- Page Banner -->
+    <section aria-labelledby="orders-page-heading" class="bg-kfb-navy text-white border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <nav aria-label="Breadcrumb" class="mb-4 text-sm text-slate-200">
+          <ol class="flex items-center gap-2">
+            <li><a href="index.html" class="hover:text-amber-400 underline underline-offset-2">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="text-amber-400 font-semibold">Orders &amp; Circulars</li>
+          </ol>
+        </nav>
+        <h1 id="orders-page-heading" class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+          Orders &amp; Circulars
+        </h1>
+        <p class="mt-3 text-base sm:text-lg text-slate-200 max-w-3xl leading-relaxed">
+          Search and filter verified Kerala State and Central Government orders, official circulars, and accessibility directives relevant to visually impaired employees.
+        </p>
+      </div>
+    </section>
+
+    <!-- Orders & Circulars Repository -->
+    <section id="orders-repository" aria-labelledby="repository-heading" class="py-12 sm:py-16 bg-kfb-slate min-h-[60vh]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 id="repository-heading" class="sr-only">Searchable Orders and Circulars Table</h2>
+
+        <div class="mb-8 space-y-4">
+          <div class="relative max-w-xl">
+            <label for="order-search" class="sr-only">Search orders and circulars by title, order number, category, or date</label>
+            <input type="search" id="order-search" placeholder="Search by title, order number, or keyword..." class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 bg-white text-kfb-navy placeholder-slate-500 shadow-sm transition-colors">
+            <svg class="w-5 h-5 text-slate-500 absolute left-3.5 top-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+          </div>
+
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter orders by category">
+            <button type="button" data-filter="All" aria-pressed="true" class="filter-tab active-tab px-4 py-2 rounded-lg text-sm font-semibold bg-kfb-navy text-white transition-colors">All</button>
+            <button type="button" data-filter="Central Govt" aria-pressed="false" class="filter-tab px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-200 text-kfb-navy hover:bg-slate-100 transition-colors">Central Govt</button>
+            <button type="button" data-filter="State Govt" aria-pressed="false" class="filter-tab px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-200 text-kfb-navy hover:bg-slate-100 transition-colors">State Govt</button>
+            <button type="button" data-filter="KFB" aria-pressed="false" class="filter-tab px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-200 text-kfb-navy hover:bg-slate-100 transition-colors">KFB</button>
+            <button type="button" data-filter="Accessibility" aria-pressed="false" class="filter-tab px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-200 text-kfb-navy hover:bg-slate-100 transition-colors">Accessibility</button>
+            <button type="button" data-filter="Service Rules" aria-pressed="false" class="filter-tab px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-200 text-kfb-navy hover:bg-slate-100 transition-colors">Service Rules</button>
+          </div>
+
+          <p id="orders-count" class="text-sm font-medium text-slate-600" aria-live="polite"></p>
+        </div>
+
+        <div class="hc-card overflow-x-auto rounded-2xl border border-slate-200 shadow-sm bg-white" role="region" aria-label="Government orders and circulars table" tabindex="0">
+          <table class="w-full text-left border-collapse">
+            <caption class="sr-only">List of government orders and circulars for visually impaired employees</caption>
+            <thead class="bg-kfb-slate border-b border-slate-200">
+              <tr>
+                <th scope="col" class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-kfb-navy">Order No.</th>
+                <th scope="col" class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-kfb-navy">Date</th>
+                <th scope="col" class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-kfb-navy">Category</th>
+                <th scope="col" class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-kfb-navy">Title / Subject</th>
+                <th scope="col" class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-kfb-navy text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="orders-tbody" class="divide-y divide-slate-200 bg-white"></tbody>
+          </table>
+          <div id="orders-empty" class="hidden p-10 text-center text-slate-600">
+            No matching orders or circulars found. Try clearing your search or selecting a different category.
+          </div>
+        </div>
+
+        <div class="mt-8">
+          <a href="index.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm font-semibold text-kfb-navy hover:border-kfb-amber hover:text-amber-700 transition-colors">
+            <span aria-hidden="true">&larr;</span> Back to Home
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER (shared across all pages) -->
+  <footer class="bg-kfb-navy text-slate-200 py-8 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <p>&copy; 2026 Kerala Federation of the Blind Employees Forum. All rights reserved.</p>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="index.html" class="hover:text-amber-400 underline underline-offset-2">Home</a>
+        <a href="orders.html" class="hover:text-amber-400 underline underline-offset-2">Orders &amp; Circulars</a>
+        <a href="assistive-tech-guide.html" class="hover:text-amber-400 underline underline-offset-2">Tech Guide</a>
+        <a href="#main-content" class="hover:text-amber-400 underline underline-offset-2">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Accessibility & Mobile Menu Script -->
+  <script src="js/site.js"></script>
+
+  <!-- Orders Data & Table Rendering Script -->
+  <script>
+    // ========================================================================
+    // HOW TO ADD A NEW ORDER:
+    // Add a new object at the TOP of the ordersData array below.
+    // For local PDFs placed in the repo root, use a relative path (no "/"),
+    // e.g. pdfUrl: "G.O.New-2026.pdf".
+    // ========================================================================
+    const ordersData = [
+      {
+        orderNo: "G.O.P-No.24/2026/TRANS",
+        date: "18-09-2026",
+        category: "State Govt",
+        title: "Three wheelers, motor cycles and motor cars which are owned by the differently abled persons for their own use were exempted from payment of tax payable for vehicles under 15 lakhs",
+        pdfUrl: "G.O.P-No.24-2026-TRANS.pdf",
+        externalPdfUrl: "https://drive.google.com/open?id=1swmcqGuUc6IgfWc2lUdosiTKwfAO-5K3&usp=drive_copy"
+      },
+      {
+        orderNo: "G.O.Rt No.147-2026-ITD",
+        date: "25-07-2026",
+        category: "State Govt",
+        title: "Procurement of Windows-based desktops/laptops exclusively for use by visually impaired",
+        pdfUrl: "G.O.Rt-No.147-2026-ITD.pdf",
+        externalPdfUrl: "https://drive.google.com/open?id=1FXRwcDa0cqZethSqjeH2zetmPyHOsSeK&usp=drive_copy"
+      }
+    ];
+
+    const ordersTbody = document.getElementById("orders-tbody");
+    const ordersEmpty = document.getElementById("orders-empty");
+    const ordersCount = document.getElementById("orders-count");
+    const searchInput = document.getElementById("order-search");
+    const filterTabs = document.querySelectorAll(".filter-tab");
+
+    let activeFilter = "All";
+
+    function createActionLinks(order) {
+      const wrap = document.createElement("div");
+      wrap.className = "inline-flex flex-wrap items-center justify-end gap-2";
+
+      if (order.pdfUrl) {
+        const downloadLink = document.createElement("a");
+        downloadLink.href = order.pdfUrl;
+        downloadLink.target = "_blank";
+        downloadLink.rel = "noopener noreferrer";
+        downloadLink.setAttribute("download", "");
+        downloadLink.className = "inline-flex items-center px-3 py-1.5 rounded-lg bg-kfb-amber hover:bg-kfb-amberHover text-white text-xs font-semibold transition-colors";
+        downloadLink.setAttribute("aria-label", "Download PDF for " + order.orderNo + " (opens in a new tab)");
+        downloadLink.textContent = "Download PDF";
+        wrap.appendChild(downloadLink);
+      }
+
+      if (order.externalPdfUrl) {
+        const mirrorLink = document.createElement("a");
+        mirrorLink.href = order.externalPdfUrl;
+        mirrorLink.target = "_blank";
+        mirrorLink.rel = "noopener noreferrer";
+        mirrorLink.className = "inline-flex items-center px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:border-kfb-amber text-kfb-navy text-xs font-semibold transition-colors";
+        mirrorLink.setAttribute("aria-label", "View " + order.orderNo + " on Google Drive (opens in a new tab)");
+        mirrorLink.textContent = "Drive Mirror";
+        wrap.appendChild(mirrorLink);
+      }
+
+      if (!order.pdfUrl && !order.externalPdfUrl) {
+        const empty = document.createElement("span");
+        empty.className = "text-xs text-slate-500";
+        empty.textContent = "No PDF";
+        wrap.appendChild(empty);
+      }
+
+      return wrap;
+    }
+
+    function renderOrders(shouldAnnounce) {
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = ordersData.filter((order) => {
+        const matchesCategory = activeFilter === "All" || order.category === activeFilter;
+        const matchesQuery =
+          !query ||
+          order.orderNo.toLowerCase().includes(query) ||
+          order.title.toLowerCase().includes(query) ||
+          order.category.toLowerCase().includes(query) ||
+          order.date.toLowerCase().includes(query);
+        return matchesCategory && matchesQuery;
+      });
+
+      ordersTbody.textContent = "";
+
+      const countLabel =
+        filtered.length === 1
+          ? "Showing 1 order"
+          : "Showing " + filtered.length + " orders";
+      if (ordersCount) {
+        ordersCount.textContent =
+          activeFilter === "All"
+            ? countLabel
+            : countLabel + " in " + activeFilter;
+      }
+
+      if (shouldAnnounce && typeof window.kfbAnnounce === "function") {
+        window.kfbAnnounce(ordersCount ? ordersCount.textContent : countLabel);
+      }
+
+      if (filtered.length === 0) {
+        ordersEmpty.classList.remove("hidden");
+        return;
+      }
+
+      ordersEmpty.classList.add("hidden");
+
+      filtered.forEach((order) => {
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-slate-50 transition-colors";
+
+        const thOrder = document.createElement("th");
+        thOrder.setAttribute("scope", "row");
+        thOrder.className = "px-6 py-4 text-sm font-semibold text-kfb-navy whitespace-nowrap";
+        thOrder.textContent = order.orderNo;
+
+        const tdDate = document.createElement("td");
+        tdDate.className = "px-6 py-4 text-sm text-slate-600 whitespace-nowrap";
+        tdDate.textContent = order.date;
+
+        const tdCategory = document.createElement("td");
+        tdCategory.className = "px-6 py-4 text-sm whitespace-nowrap";
+        const badge = document.createElement("span");
+        badge.className = "px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800";
+        badge.textContent = order.category;
+        tdCategory.appendChild(badge);
+
+        const tdTitle = document.createElement("td");
+        tdTitle.className = "px-6 py-4 text-sm text-slate-700";
+        tdTitle.textContent = order.title;
+
+        const tdAction = document.createElement("td");
+        tdAction.className = "px-6 py-4 text-sm text-right whitespace-nowrap";
+        tdAction.appendChild(createActionLinks(order));
+
+        tr.appendChild(thOrder);
+        tr.appendChild(tdDate);
+        tr.appendChild(tdCategory);
+        tr.appendChild(tdTitle);
+        tr.appendChild(tdAction);
+        ordersTbody.appendChild(tr);
+      });
+    }
+
+    filterTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        activeFilter = tab.getAttribute("data-filter") || "All";
+        filterTabs.forEach((t) => {
+          const isActive = t === tab;
+          t.setAttribute("aria-pressed", String(isActive));
+          t.classList.toggle("active-tab", isActive);
+          t.classList.toggle("bg-kfb-navy", isActive);
+          t.classList.toggle("text-white", isActive);
+          t.classList.toggle("bg-white", !isActive);
+          t.classList.toggle("border", !isActive);
+          t.classList.toggle("border-slate-200", !isActive);
+          t.classList.toggle("text-kfb-navy", !isActive);
+        });
+        renderOrders(true);
+      });
+    });
+
+    searchInput.addEventListener("input", () => renderOrders(false));
+
+    renderOrders(false);
+  </script>
+</body>
+</html>

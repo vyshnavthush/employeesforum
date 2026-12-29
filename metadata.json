@@ -1,0 +1,8 @@
+{
+  "name": "KFB Employees Forum",
+  "description": "Official portal for the Kerala Federation of the Blind Employees Forum serving visually impaired Central and State Government employees in Kerala with orders, circulars, and assistive tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,205 @@
+/* ==========================================================================
+   KFB Employees Forum — Shared Accessible Stylesheet
+   WCAG 2.1 AA focus indicators, skip link, and high-contrast mode.
+   ========================================================================== */
+
+:root {
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #FFFFFF;
+  color: #0F2B46;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  body,
+  a,
+  button {
+    transition: none !important;
+  }
+}
+
+/* High-visibility keyboard focus indicator */
+*:focus-visible {
+  outline: 3px solid #D97706 !important;
+  outline-offset: 2px !important;
+  border-radius: 4px;
+}
+
+/* Skip Navigation Link */
+.skip-link {
+  position: absolute;
+  top: -120px;
+  left: 1rem;
+  z-index: 100;
+  background: #D97706;
+  color: #FFFFFF;
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Active navigation link indicator */
+.nav-link-active {
+  background-color: #F1F5F9;
+  color: #0A2540;
+  box-shadow: inset 0 -2px 0 #D97706;
+}
+
+/* Navy circular logo frame */
+.kfb-logo-circle {
+  background-color: #0A2540;
+  border-color: #0A2540;
+}
+
+/* Screen-reader live region */
+.sr-only-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   High Contrast Mode (Black / White / Yellow)
+   ========================================================================== */
+body.high-contrast {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+}
+
+body.high-contrast header,
+body.high-contrast nav,
+body.high-contrast footer,
+body.high-contrast main,
+body.high-contrast section,
+body.high-contrast .bg-white,
+body.high-contrast .bg-slate-50,
+body.high-contrast .bg-slate-100,
+body.high-contrast .bg-kfb-slate,
+body.high-contrast .bg-kfb-navy,
+body.high-contrast .bg-kfb-navyLight,
+body.high-contrast .site-header,
+body.high-contrast .site-footer,
+body.high-contrast .toc-nav,
+body.high-contrast .guide-section,
+body.high-contrast thead,
+body.high-contrast tbody,
+body.high-contrast tr,
+body.high-contrast caption {
+  background-color: #000000 !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  border-color: #FFFF00 !important;
+}
+
+body.high-contrast .hc-card,
+body.high-contrast .toc-nav,
+body.high-contrast .guide-section,
+body.high-contrast .table-wrapper {
+  background-color: #000000 !important;
+  border: 2px solid #FFFF00 !important;
+  box-shadow: none !important;
+}
+
+body.high-contrast .kfb-logo-circle {
+  background-color: #000000 !important;
+  border: 2px solid #FFFF00 !important;
+}
+
+body.high-contrast .gallery-placeholder {
+  background-color: #000000 !important;
+  border-color: #FFFF00 !important;
+}
+
+body.high-contrast h1,
+body.high-contrast h2,
+body.high-contrast h3,
+body.high-contrast h4,
+body.high-contrast a,
+body.high-contrast .text-kfb-amber,
+body.high-contrast .text-amber-400,
+body.high-contrast .text-amber-600,
+body.high-contrast .text-amber-700,
+body.high-contrast .text-amber-800,
+body.high-contrast .eyebrow {
+  color: #FFFF00 !important;
+}
+
+body.high-contrast .nav-link-active {
+  background-color: #000000 !important;
+  color: #FFFF00 !important;
+  box-shadow: inset 0 -3px 0 #FFFF00 !important;
+}
+
+body.high-contrast p,
+body.high-contrast span,
+body.high-contrast li,
+body.high-contrast td,
+body.high-contrast th,
+body.high-contrast label,
+body.high-contrast figcaption,
+body.high-contrast kbd,
+body.high-contrast time {
+  color: #FFFFFF !important;
+}
+
+body.high-contrast kbd {
+  background-color: #000000 !important;
+  border-color: #FFFF00 !important;
+}
+
+body.high-contrast button,
+body.high-contrast .btn-primary,
+body.high-contrast .btn-secondary {
+  background-color: #000000 !important;
+  color: #FFFF00 !important;
+  border: 2px solid #FFFF00 !important;
+}
+
+body.high-contrast button:hover,
+body.high-contrast button.active-tab,
+body.high-contrast button[aria-pressed="true"] {
+  background-color: #FFFF00 !important;
+  color: #000000 !important;
+}
+
+body.high-contrast button:hover span,
+body.high-contrast button.active-tab span,
+body.high-contrast button[aria-pressed="true"] span {
+  color: #000000 !important;
+}
+
+body.high-contrast input,
+body.high-contrast select,
+body.high-contrast textarea {
+  background-color: #000000 !important;
+  color: #FFFF00 !important;
+  border: 2px solid #FFFF00 !important;
+}
+
+body.high-contrast input::placeholder {
+  color: #E5E7EB !important;
+}
+
+body.high-contrast *:focus-visible {
+  outline: 3px solid #FFFF00 !important;
+  outline-offset: 3px !important;
+}
