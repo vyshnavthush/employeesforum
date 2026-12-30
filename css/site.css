@@ -119,6 +119,13 @@ body.high-contrast .table-wrapper {
   box-shadow: none !important;
 }
 
+body.high-contrast .bg-amber-100,
+body.high-contrast .bg-slate-200 {
+  background-color: #000000 !important;
+  color: #FFFF00 !important;
+  border: 1px solid #FFFF00 !important;
+}
+
 body.high-contrast .kfb-logo-circle {
   background-color: #000000 !important;
   border: 2px solid #FFFF00 !important;
